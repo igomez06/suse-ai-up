@@ -17,6 +17,10 @@ spec:
       {{- if .Values.serviceAccount.create }}
       serviceAccountName: {{ include "suse-ai-up.serviceAccountName" . }}
       {{- end }}
+      {{- with .Values.global.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
       containers:
         - name: suse-ai-up
           image: {{ include "suse-ai-up.image" . }}

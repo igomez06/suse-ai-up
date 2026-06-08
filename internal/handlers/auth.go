@@ -8,9 +8,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/gin-gonic/gin"
 	"suse-ai-up/pkg/auth"
 	"suse-ai-up/pkg/models"
+
+	"github.com/gin-gonic/gin"
 )
 
 // AuthHandler handles authentication endpoints
@@ -426,7 +427,7 @@ func (h *AuthHandler) handleGitHubCallback(code string) (*models.User, error) {
 	user, err := h.authService.AuthenticateExternalUser(
 		context.Background(),
 		models.UserAuthProviderGitHub,
-		userInfo.ID,
+		fmt.Sprintf("%d", userInfo.ID),
 		userInfo.Email,
 		userInfo.Name,
 		groups,
@@ -486,7 +487,7 @@ func (h *AuthHandler) fetchGitHubUserInfo(accessToken string) (*GitHubUserInfo, 
 
 // GitHubUserInfo represents GitHub user information
 type GitHubUserInfo struct {
-	ID    string `json:"id"`
+	ID    int64  `json:"id"`
 	Login string `json:"login"`
 	Name  string `json:"name"`
 	Email string `json:"email"`
